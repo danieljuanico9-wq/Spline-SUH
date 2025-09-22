@@ -3,17 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Opcional pero útil en Pages: asegura subpath correcto -->
+    <base href="/Spline-SUH/">
     <style>
-      body {
-        margin: 0;
-				overflow: hidden;
-      }
-      html, body {
-        height: 100%;
-      }
-      canvas {
-        display: block;
-      }
+      body { margin:0; overflow:hidden; }
+      html, body { height:100%; }
+      canvas { display:block; }
     </style>
   </head>
   <body>
@@ -21,7 +16,8 @@
     <script type="module">
       import { Application } from './runtime.js';
       const canvas = document.getElementById('canvas3d');
-      const app = new Application(canvas, {wasmPath: '/' });
+      // 🔧 RUTA RELATIVA para los .wasm
+      const app = new Application(canvas, { wasmPath: './' });
       app.load('./scene.splinecode');
     </script>
   </body>
